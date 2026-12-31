@@ -1,6 +1,6 @@
 # What Star Armory does on your PC
 
-Written for version 12.14. If you see it do something that isn't here, please open an [issue](https://github.com/excluesiive-cell/Star-Armory/issues).
+Written for version 12.15. If you see it do something that isn't here, please open an [issue](https://github.com/excluesiive-cell/Star-Armory/issues).
 
 It runs as a normal user and doesn't start with Windows. It never reads or changes the game's memory and never sends key presses to the game.
 

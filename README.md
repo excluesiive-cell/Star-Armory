@@ -44,7 +44,7 @@ You can remove it any time from **Settings → Apps → Installed apps → Star 
 
 **How updates work**
 
-- It checks GitHub when it starts and every 5 minutes. **Nothing installs until you click Update now.**
+- It checks GitHub when it starts and every 5 minutes. **Nothing installs until you click Update now**, and with **Not now** you can keep using the version you have. (Before 12.15 the update window had no Not now button.)
 - An update is refused unless it comes from this repository, carries the developer's signature, and matches the signed size and SHA-256. The signing key is not on GitHub.
 
 The full list of files, permissions and addresses is in [PERMISSIONS.md](PERMISSIONS.md).
