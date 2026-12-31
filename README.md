@@ -1,5 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35195395/README.md)
-
 # Star Armory
 
 A fan-made companion app for **Star Citizen**: blueprints, missions, mining, hauling, ships and a community feed in one place.
@@ -24,17 +22,31 @@ A fan-made companion app for **Star Citizen**: blueprints, missions, mining, hau
 
 1. Download **Star-Armory.exe** from the link above.
 2. Double-click it and choose **Yes** to install. It adds Start Menu and Desktop shortcuts.
-3. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. The app isn't code-signed yet, so Windows doesn't recognise it at first.
+3. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. The app has no paid Windows certificate yet, so Windows doesn't recognise it at first. You can [check your download](#check-your-download) before you open it.
 
 You can remove it any time from **Settings → Apps → Installed apps → Star Armory**.
 
 ## Updates
 
-From **V4.8** onwards the app updates itself. It checks for a new version when it starts and every few hours, then shows an **Update available** card. Click **Update now** and it downloads, installs and restarts. Your settings, Star Feed login and saved data stay where they are.
+The app checks for a new version when it starts and every 5 minutes, then shows an **Update available** card. **Nothing installs by itself:** it only downloads and restarts when you click **Update now**. Your settings, Star Feed login and saved data stay where they are.
 
-Every update is signed by the developer and checked by the app before it installs. If anything about an update doesn't match, it's refused.
+An update is only accepted if it comes from this repository's releases, carries the developer's Ed25519 signature, and matches the signed size and SHA-256. Otherwise it's refused. The signing key is kept off GitHub, so someone who got into this account still couldn't push an update to your PC.
 
-Already on an older version? Download the latest one above and run it once. After that, updates are automatic.
+## Check your download
+
+Compare your file with `SHA256SUMS.txt` on the [release page](https://github.com/excluesiive-cell/Star-Armory/releases/latest). In PowerShell:
+
+```powershell
+Get-FileHash .\Star-Armory.exe -Algorithm SHA256
+```
+
+Versions after 12.13 are built by GitHub, not uploaded from a PC. The [build runs](https://github.com/excluesiive-cell/Star-Armory/actions/workflows/build.yml) are public, and GitHub keeps a proof for each file. With the [GitHub CLI](https://cli.github.com):
+
+```powershell
+gh attestation verify .\Star-Armory.exe -R excluesiive-cell/Star-Armory
+```
+
+The source code is private. The proof shows that GitHub built the file and nobody swapped it afterwards. It doesn't show what the code does: for that, see [what the app does on your PC](PERMISSIONS.md).
 
 ## On your phone
 
