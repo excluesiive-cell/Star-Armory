@@ -26,11 +26,27 @@ A fan-made companion app for **Star Citizen**: blueprints, missions, mining, hau
 
 You can remove it any time from **Settings → Apps → Installed apps → Star Armory**.
 
-## Updates
+## Security & Privacy
 
-The app checks for a new version when it starts and every 5 minutes, then shows an **Update available** card. **Nothing installs by itself:** it only downloads and restarts when you click **Update now**. Your settings, Star Feed login and saved data stay where they are.
+**What it accesses**
 
-An update is only accepted if it comes from this repository's releases, carries the developer's Ed25519 signature, and matches the signed size and SHA-256. Otherwise it's refused. The signing key is kept off GitHub, so someone who got into this account still couldn't push an update to your PC.
+- **Your PC:** it runs as a normal user and reads the game's log, your key settings and, for some features, the screen or clipboard. The microphone is only used for voice commands while you hold the talk button, or while you use "Find my mic".
+- **The game:** it never reads the game's memory or sends key presses. It only changes game files when you press the button for it.
+- **Game telemetry** stays on your PC. It's never sent to anyone.
+- **No ads and no usage tracking.** Error logs stay on your PC unless you post a bug report.
+
+**What leaves your PC**
+
+- **Without an account:** requests for updates, prices, game data, server status and any media you open. Like any website, those services see your IP address.
+- **Signed in to Star Feed:** your email, profile, posts and online status, plus a daily copy of your app data so a new PC can load it back. The prices of your own trades are shared without showing your name. That's on by default, and you can switch it off in Star Hauling.
+- **In a crew:** your crew sees your name, ship and the place in your Star HUD. They only see your live position and gear if you switch that on.
+
+**How updates work**
+
+- It checks GitHub when it starts and every 5 minutes. **Nothing installs until you click Update now.**
+- An update is refused unless it comes from this repository, carries the developer's signature, and matches the signed size and SHA-256. The signing key is not on GitHub.
+
+The full list of files, permissions and addresses is in [PERMISSIONS.md](PERMISSIONS.md).
 
 ## Check your download
 
