@@ -38,7 +38,8 @@ You can remove it any time from **Settings → Apps → Installed apps → Star 
 **What leaves your PC**
 
 - **Without an account:** requests for updates, prices, game data, server status and any media you open. Like any website, those services see your IP address.
-- **Signed in to Star Feed:** your email, profile, posts and online status, plus a daily copy of your app data so a new PC can load it back. The prices of your own trades are shared without showing your name. That's on by default, and you can switch it off in Star Hauling.
+- **Signed in to Star Feed:** your email, profile, posts and online status, plus a daily copy of your app data so a new PC can load it back. The prices of your own trades are shared without showing your name. Both are on by default: switch the copy off in Edit profile and price sharing off in Star Hauling.
+- **Leaving:** you can delete your account and everything in it yourself, in Edit profile.
 - **In a crew:** your crew sees your name, ship and the place in your Star HUD. They only see your live position and gear if you switch that on.
 
 **How updates work**

@@ -1,6 +1,6 @@
 # What Star Armory does on your PC
 
-Written for version 12.13. If you see it do something that isn't here, please open an [issue](https://github.com/excluesiive-cell/Star-Armory/issues).
+Written for version 12.14. If you see it do something that isn't here, please open an [issue](https://github.com/excluesiive-cell/Star-Armory/issues).
 
 It runs as a normal user and doesn't start with Windows. It never reads or changes the game's memory and never sends key presses to the game.
 
@@ -25,7 +25,7 @@ It runs as a normal user and doesn't start with Windows. It never reads or chang
 | Address | Why |
 |---|---|
 | `api.github.com`, `github.com` | Updates |
-| `bbqlvdyvunhozlzpyjea.supabase.co` | Star Feed, crew and orgs: your account, what you post, and your online status. While you're signed in it also saves a copy of your app data to your account once a day, and shares the prices of your own trades with other pilots without showing your name. Price sharing is **on** until you switch it off under the price list in Star Hauling. A crew you join sees your name, ship and the place in your Star HUD, and your live position and gear only if you switch that on. |
+| `bbqlvdyvunhozlzpyjea.supabase.co` | Star Feed, crew and orgs: your account, what you post, and your online status. While you're signed in it also saves a copy of your app data to your account once a day, and shares the prices of your own trades with other pilots without showing your name. Price sharing is **on** until you switch it off under the price list in Star Hauling. The daily copy is **on** until you switch it off in Star Feed under Edit profile, where you can also delete the saved copy or your whole account. A crew you join sees your name, ship and the place in your Star HUD, and your live position and gear only if you switch that on. |
 | `api.star-citizen.wiki`, `starcitizen.tools` | Item, ship and blueprint details |
 | `api.uexcorp.space` | Trade and shop prices |
 | `status.robertsspaceindustries.com` | Whether the game's servers are up |
