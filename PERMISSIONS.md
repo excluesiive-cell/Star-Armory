@@ -25,7 +25,7 @@ It runs as a normal user and doesn't start with Windows. It never reads or chang
 | Address | Why |
 |---|---|
 | `api.github.com`, `github.com` | Updates |
-| `bbqlvdyvunhozlzpyjea.supabase.co` | Star Feed, crew and orgs: your account and what you choose to share |
+| `bbqlvdyvunhozlzpyjea.supabase.co` | Star Feed, crew and orgs: your account, what you post, and your online status. While you're signed in it also saves a copy of your app data to your account once a day, and shares the prices of your own trades with other pilots without showing your name. Price sharing is **on** until you switch it off under the price list in Star Hauling. |
 | `api.star-citizen.wiki`, `starcitizen.tools` | Item, ship and blueprint details |
 | `api.uexcorp.space` | Trade and shop prices |
 | `status.robertsspaceindustries.com` | Whether the game's servers are up |
