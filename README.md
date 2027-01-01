@@ -2,7 +2,7 @@
 
 A fan-made companion app for **Star Citizen**: blueprints, missions, mining, hauling, ships and a community feed in one place.
 
-**[⬇ Download the latest version](https://github.com/excluesiive-cell/Star-Armory/releases/latest/download/Star-Armory.exe)** · [All releases](https://github.com/excluesiive-cell/Star-Armory/releases)
+**[⬇ Download the latest version](https://github.com/excluesiive-cell/Star-Armory/releases/latest/download/Star-Armory.exe)** · **[See the website](https://excluesiive-cell.github.io/Star-Armory/)** · [All releases](https://github.com/excluesiive-cell/Star-Armory/releases)
 
 ---
 
