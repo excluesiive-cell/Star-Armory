@@ -1,6 +1,6 @@
 # What Star Armory does on your PC
 
-Written for version 12.18. If you see it do something that isn't here, please open an [issue](https://github.com/excluesiive-cell/Star-Armory/issues).
+Written for version 12.19. If you see it do something that isn't here, please open an [issue](https://github.com/excluesiive-cell/Star-Armory/issues).
 
 It runs as a normal user and doesn't start with Windows. It never reads or changes the game's memory and never sends key presses to the game.
 
@@ -13,7 +13,7 @@ It runs as a normal user and doesn't start with Windows. It never reads or chang
 | **Administrator rights** | Never asked for, with one exception: if the game's folder is protected, switching on a feature that writes there shows one Windows prompt. |
 | **Screen** | Text recognition on your own PC: for a scan or refinery picture, while a refinery kiosk is open, and for your position on the map. With panels over the game switched on, it also looks at the screen for about ten seconds to find the edge of a ship's dash (only that outline is used), and keeps one picture of each cockpit you arrange, on your PC. |
 | **Clipboard** | While the map or crew sharing is in use, it looks for a position copied with `/showlocation`. It also picks up a snip you take from the app. |
-| **Over the game** | **Off** until you switch it on: a see-through window on top of the game. Mouse and keys go to the game, except while you arrange the panels. |
+| **Over the game** | A see-through window on top of the game. The panels are **off** until you switch them on. The line to your hangar is **on**: when the game's log says you were given a hangar, it shows the way, until you switch it off in Cockpit › Over the game. Mouse and keys go to the game, except while you arrange the panels. |
 | **Keyboard and mouse** | Its own shortcuts, left clicks while a refinery kiosk is open, and whether you hold the look-around key or your talk button. It doesn't record what you type. |
 | **Microphone** | Only for voice commands, while you hold the talk button, or while "Find my mic" runs. Windows recognises the speech offline. Nothing is recorded or sent. |
 | **Game files it reads** | `Game.log` and its backups, your key settings, and names and models from `Data.p4k`. |
