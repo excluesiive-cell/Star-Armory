@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Star Armory: free companion app for Star Citizen</title>
+<meta name="description" content="A free Windows app for Star Citizen players: a live 3D map with your own ship, landing help, the way through stations, mining, trading, missions, blueprints and ship loadouts.">
+<link rel="canonical" href="https://excluesiive-cell.github.io/Star-Armory/">
+<meta name="theme-color" content="#05090f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Star Armory: the map that knows where you are">
+<meta property="og:description" content="Free companion app for Star Citizen on Windows. Unofficial fan project.">
+<meta property="og:url" content="https://excluesiive-cell.github.io/Star-Armory/">
+<meta property="og:image" content="https://excluesiive-cell.github.io/Star-Armory/a/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="a/icon.svg" type="image/svg+xml">
+<link rel="preload" href="a/bsc600.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))document.documentElement.className='fly'</script>
+<style>
+@font-face{font-family:BSC;src:url(a/bsc600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(a/barlow400.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{color-scheme:dark;--bg:#05090f;--up:#0c1621;--line:#1d3346;--ink:#e6eff6;--dim:#9db1c2;--accent:#62b9e6;--way:#56d08f;--word:#1f4259;--nav:60px;--gut:max(20px,4vw);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,.btn,nav,.tabs,summary,dt{font-family:BSC,Bahnschrift,"Arial Narrow",sans-serif;font-weight:600}
+h2{font-size:clamp(32px,4.4vw,56px);line-height:1.04;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--accent);text-underline-offset:3px}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:var(--bg);padding:8px 12px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--gut)}
+.dim{color:var(--dim)}
+.small{font-size:15px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border:0;background:var(--ink);color:#07111a;font-size:20px;line-height:1.1;text-decoration:none;cursor:pointer;transition:background-color .16s var(--ease)}
+.btn:hover{background:#fff}.btn:active{background:var(--accent)}
+.btn svg{flex:none}
+
+.top{position:sticky;top:0;z-index:10;height:var(--nav);background:var(--bg);border-bottom:1px solid #10202d}
+.top .wrap{height:100%;display:flex;align-items:center;gap:28px;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 20px/1 BSC,Bahnschrift,sans-serif;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:28px;font-size:18px}
+.top nav a{color:var(--dim);text-decoration:none;padding:10px 0;transition:color .16s}.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:40px;padding:8px 16px;font-size:18px}
+
+/* the film plays by itself and starts over. Without .fly (reduced motion, data saver, no script) it is four pictures with their text */
+.pin{position:relative;isolation:isolate}
+.pin,.stage{height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));min-height:500px}
+.stage{background:#d9b98f url(a/f1.webp) 50% 30%/cover}
+.fly .stage{background-image:url(a/f0.webp)}.fly .stage.off{background-image:url(a/f1.webp)}
+.stage video{display:none;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fly .stage video{display:block;opacity:0}.fly .stage.go video{opacity:1}
+/* darken: the dark ship stands in front of the letters, the bright sky behind them */
+.word{position:absolute;inset:clamp(12px,3vh,40px) 0 auto;font-size:16.2vw;line-height:.95;color:var(--word);mix-blend-mode:darken;text-align:center;letter-spacing:-.01em;display:flex;justify-content:center;gap:.22em;transition:opacity .5s var(--ease)}
+.word.out{opacity:0}
+.open{position:absolute;inset:auto 0 0;padding:140px var(--gut) clamp(20px,4vh,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;background:linear-gradient(#05090f00,#05090fb0 45%,#05090ff5)}
+.say4{display:grid;align-items:end}
+.lead,.cap h2{font:600 clamp(28px,3.2vw,48px)/1.08 BSC,Bahnschrift,sans-serif;text-wrap:balance}
+.lead{max-width:16em}
+.cap p{margin-top:10px;max-width:32em;font-size:18px;color:#dbe6ee}
+.act{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.open .dim{color:#c6d5e0}
+.note{grid-column:1/-1;display:flex;align-items:center;gap:20px;min-height:44px;color:#b4c5d2}
+.route{flex:none;display:flex;align-items:center;gap:22px;position:relative}
+.route::before{content:"";position:absolute;left:4px;right:4px;height:2px;background:#6b8090}
+.route i{flex:none;position:relative;width:12px;height:12px;background:#0b141d;border:2px solid #8ea3b2;transform:rotate(45deg) scale(.8);transition:background-color .3s,border-color .3s}
+.route i.on{border-color:var(--way);background:var(--way)}
+.hold{flex:none;width:44px;height:44px;border:0;background:#05090fd9;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+html:not(.fly) .route,html:not(.fly) .note .hold{display:none}
+html:not(.fly) .pin{height:auto}
+html:not(.fly) .open{position:static;margin-top:-140px;background:linear-gradient(#05090f00,var(--bg) 140px)}
+html:not(.fly) .say4{gap:56px}
+html:not(.fly) .cap img{width:100%;margin-bottom:20px}
+.fly .cap img{display:none}
+.fly .say4>*{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.fly .say4>.on{opacity:1;visibility:visible;transform:none;transition-delay:.2s,.2s,0s}
+
+.band{padding-block:clamp(72px,10vw,144px)}
+.inside{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:none;padding-left:0}
+.loop{position:relative}.loop video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#07131c}
+.loop .hold{position:absolute;right:12px;bottom:12px}
+.inside p{margin-top:20px;max-width:32em}
+.facts{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.facts li{padding:14px 0;border-bottom:1px solid var(--line)}
+
+.look{background:var(--up)}
+.look .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:40px}
+.desk{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.tabs{display:grid}
+.tabs button{font:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--dim);font-size:24px;line-height:1.1;padding:16px 0;min-height:56px;cursor:pointer;transition:color .16s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.shot{border:1px solid var(--line);background:var(--bg);overflow:auto;scrollbar-width:thin}
+.shot img{width:100%;height:auto}
+.say{margin-top:16px;color:var(--dim);min-height:3.1em;max-width:44em}
+
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:40px}
+.more div{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px}
+.more dt{font-size:22px;line-height:1.2}.more dd{color:var(--dim)}
+
+.get{background:#d9e4ec;color:#0a1722;--dim:#43586a;--line:#b3c4d1}
+.get a:not(.btn){color:#0b5a86}.get :focus-visible{outline-color:#0b5a86}
+.get .btn{background:#0a1722;color:#fff}.get .btn:hover{background:#17324a}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,80px);align-items:start}
+.steps{list-style:none;counter-reset:s;margin:32px 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font:600 30px/1 BSC,Bahnschrift,sans-serif}
+.steps h3{font-size:23px;line-height:1.2}.steps p{color:var(--dim);margin-top:4px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#0a1722;cursor:pointer;color:#fff;overflow:hidden}
+.yt img{width:100%;height:100%;object-fit:cover}
+.yt span{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:10px;background:#0a1722;padding:14px 20px;font:600 20px/1 BSC,Bahnschrift,sans-serif;transition:background-color .16s}
+.yt:hover span{background:#17324a}
+iframe.yt{cursor:auto}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-size:21px;line-height:1.25;padding:16px 0;cursor:pointer}
+details p{padding:0 0 18px;color:var(--dim)}
+.fix{margin-top:32px}.fix h3{font-size:26px;margin-bottom:14px}
+
+.end{padding-block:clamp(72px,9vw,128px) 40px}
+.end .row{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
+.links a{color:var(--dim);padding:8px 0}
+.end .small{margin-top:16px;max-width:70em}
+
+@media(max-width:900px){
+.top nav{display:none}
+.inside{grid-template-columns:1fr;padding-right:0}.inside>div:last-child{padding-inline:var(--gut)}
+.look .head,.two{grid-template-columns:1fr}
+.desk{grid-template-columns:1fr;gap:20px}
+.tabs{display:flex;gap:24px;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}
+.tabs button{flex:none;font-size:21px;padding:12px 0;border-bottom:2px solid transparent}
+.more{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.shot img{width:720px;max-width:none}
+.more div{grid-template-columns:1fr;gap:4px}
+.end .btn,.steps+.btn{width:100%}
+}
+/* an upright screen has its own film */
+@media(max-aspect-ratio:4/5){
+.stage{background-image:url(a/t1.webp);background-position:50% 50%}.fly .stage{background-image:url(a/t0.webp)}.fly .stage.off{background-image:url(a/t1.webp)}
+.stage video{object-position:50% 50%}
+.word{font-size:29vw;line-height:.84;flex-direction:column;align-items:center;gap:0;top:20px}
+.open{grid-template-columns:1fr;padding-bottom:12px}
+.act{align-items:stretch}
+.cap p{font-size:17px;line-height:1.45}
+.note{font-size:13px;line-height:1.35;gap:12px}.route{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#install">Skip to download</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="#flight"><img src="a/logo.webp" width="36" height="36" alt="">STAR ARMORY</a>
+<nav aria-label="Page"><a href="#inside">Stations</a><a href="#lookup">Look it up</a><a href="#more">More</a><a href="#install">Install</a></nav>
+<a class="btn" data-get href="https://github.com/excluesiive-cell/Star-Armory/releases/latest/download/Star-Armory.exe">Download</a>
+</div></header>
+<main>
+<section id="flight" aria-label="Star Armory"><div class="pin">
+<div class="stage" id="stage"><video id="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+<h1 class="word" id="word"><span>STAR</span> <span>ARMORY</span></h1>
+<div class="open">
+<div class="say4" id="say4">
+<p class="lead on" data-at="0">The free companion app for Star Citizen that knows where you are</p>
+<div class="cap" data-at="4.58"><img src="a/s1.webp" loading="lazy" width="1280" height="720" alt="A Gladius low over the sand of Daymar"><h2>Know where you are on every moon</h2><p>A live 3D map with your own ship on it: your height above ground, caves, outposts and the nearest landing pad.</p></div>
+<div class="cap" data-at="8.28"><img src="a/s2.webp" loading="lazy" width="1280" height="720" alt="Someone in white Morozov armor walking across Aberdeen"><h2>Find the armor you're after</h2><p>Which missions drop it, which shops sell it and what it takes to craft it.</p></div>
+<div class="cap" data-at="11.98"><img src="a/s3.webp" loading="lazy" width="1280" height="720" alt="A Gladius racing low over Hurston's sea at sunset"><h2>Get your ship ready for anything</h2><p>Build a loadout, compare damage, shields and power, and see where to buy every part.</p></div>
+</div>
+<div class="act"><a class="btn" data-get href="https://github.com/excluesiive-cell/Star-Armory/releases/latest/download/Star-Armory.exe"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 2v9M5 7.5 9 11.5l4-4M2.5 15.5h13"/></svg><span>Download for Windows</span></a><span class="small dim" style="margin:0">Windows 10 and 11, about 27 MB, no ads</span></div>
+<div class="note small"><button type="button" class="hold" id="hold0"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><div class="route" id="route" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><span>3D scenes made from the game's files, not footage of the app</span></div>
+</div>
+</div></section>
+
+<section id="inside" class="band"><div class="wrap inside">
+<div class="loop"><video id="walk" muted loop playsinline preload="none" poster="a/walk.webp" aria-label="Walking through Area18 in the app, following the green line to a shop"></video><button type="button" class="hold" id="hold" aria-label="Pause the clip"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div>
+<div><h2>Lost in Area18? Follow the green line</h2>
+<p>The app's map comes inside with you: the real rooms in 3D, and the way to the shop, the hangar or your habs, lifts included.</p>
+<ul class="facts"><li>Follow a friend, on foot or in space</li><li>Ping your spot for your crew</li><li>Mark a rock, some loot or a rally point</li></ul>
+<p class="small dim">The live map reads the position text the game shows with r_DisplayInfo 2. The app helps you switch it on. Your crew sees your live position only after you turn sharing on.</p></div>
+</div></section>
+
+<section id="lookup" class="band look"><div class="wrap">
+<div class="head"><h2>Stop asking chat where to find it</h2><p class="dim">Prices, spawn rates, blueprint drops and loadouts, in one app.</p></div>
+<div class="desk"><div class="tabs" role="tablist" aria-label="Parts of the app" id="tabs"></div>
+<div role="tabpanel" id="panel" aria-labelledby="tab0"><div class="shot" tabindex="0" aria-label="Screenshot, scrolls sideways on small screens"><img id="shot" src="a/mining.webp" width="1500" height="988" loading="lazy" alt="The Mining page of Star Armory"></div><p class="say" id="say">Every ore with its best locations, spawn rates and quality, plus whether your laser can break the rock.</p></div></div>
+</div></section>
+
+<section id="more" class="band"><div class="wrap">
+<h2>Also on board</h2>
+<dl class="more">
+<div><dt>Voice commands</dt><dd>Hold a button and talk: call a hangar, power up, switch to NAV mode. Four original voices answer.</dd></div>
+<div><dt>Star Cockpit</dt><dd>Your ship's speed, shields, fuel and buttons, on your PC or on a phone or tablet at home.</dd></div>
+<div><dt>Star HUD</dt><dd>Rock scans, refinery timers, contracts and earnings in a window on top of the game.</dd></div>
+<div><dt>Star Lens</dt><dd>Blueprint rewards, component grades and loot spots written into the game's own menus.</dd></div>
+<div><dt>Split pay</dt><dd>Type what the run made and who flew. Everyone sees their share, ready to paste into Discord.</dd></div>
+<div><dt>Star Feed</dt><dd>A small social feed for pilots, with orgs, friends and groups for trading, mining and combat.</dd></div>
+</dl></div></section>
+
+<section id="install" class="band get"><div class="wrap two">
+<div><h2>Four steps and you're in</h2>
+<ol class="steps">
+<li><div><h3>Download the file</h3><p>One file, nothing to unpack. If your browser stops it, open the downloads list, click the three dots and choose Keep.</p></div></li>
+<li><div><h3>Double-click Star-Armory.exe</h3><p>If you see "Windows protected your PC", click More info, then Run anyway.</p></div></li>
+<li><div><h3>Press Install Star Armory</h3><p>Leave the options as they are. You don't need to be an administrator.</p></div></li>
+<li><div><h3>Take the tour</h3><p>The app shows you around and helps you set up the live map. When there's an update, it tells you and you click Update now.</p></div></li>
+</ol>
+<a class="btn" data-get href="https://github.com/excluesiive-cell/Star-Armory/releases/latest/download/Star-Armory.exe"><span>Download for Windows</span></a>
+<p class="small dim" style="margin-top:14px">Straight from <a href="https://github.com/excluesiive-cell/Star-Armory/releases/latest">our GitHub page</a>. Please don't take it from anywhere else.</p></div>
+<div><button class="yt" id="yt" type="button" aria-label="Play the install video"><img src="a/video.webp" width="1280" height="720" loading="lazy" alt=""><span><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Watch the install video</span></button>
+<p class="small dim" style="margin-top:12px">Three and a half minutes, every step. It loads from YouTube when you press play.</p>
+<div class="fix"><h3>Windows says no?</h3>
+<details><summary>Why does Windows stop it?</summary><p>Star Armory has no code signature yet, so Windows doesn't know who made it. Every update is a new file to Windows, so it can happen again. If you're not sure, leave it blocked.</p></details>
+<details><summary>The file or the app disappeared</summary><p>Defender may have taken it. Open Windows Security, Virus &amp; threat protection, Protection history. Check that the entry really is Star Armory. If you trust it, choose Actions, then Restore or Allow. <a href="https://www.youtube.com/watch?v=SWyrq7jQQ8M&amp;t=74s">See it in the video</a></p></details>
+<details><summary>Windows 11 doesn't let me run it at all</summary><p>That can be Smart App Control. It blocks every app without a signature and can't allow just one. Whether you switch it off is your choice, and it's fine to say no. <a href="https://www.youtube.com/watch?v=SWyrq7jQQ8M&amp;t=164s">See it in the video</a></p></details>
+<details><summary>What does it do with my data?</summary><p>Live ship data like speed, shields and fuel stays on your PC. Your crew sees your live position only after you turn sharing on. Updates are signed, and the app refuses one that doesn't match.</p></details>
+</div></div>
+</div></section>
+</main>
+<footer class="end"><div class="wrap">
+<div class="row"><h2>See you in the verse</h2><a class="btn" data-get href="https://github.com/excluesiive-cell/Star-Armory/releases/latest/download/Star-Armory.exe"><span>Download for Windows</span></a></div>
+<div class="links"><a href="https://www.youtube.com/@StarArmory">YouTube</a><a href="https://github.com/excluesiive-cell/Star-Armory/releases">All versions</a><a href="https://ko-fi.com/ct_5555">Support on Ko-fi</a><a href="cockpit-privacy.html">Star Cockpit privacy</a></div>
+<p class="small dim">Star Armory is an unofficial fan project by CT_5555. It isn't affiliated with or endorsed by Cloud Imperium Games or Roberts Space Industries. Star Citizen® is a trademark of Cloud Imperium Rights LLC. Game data comes from the game files, the Star Citizen Wiki and community sources like UEX, and can change between patches. The 3D scenes at the top are made from the game's files. Ship and item pictures inside the app come from the Star Citizen Wiki.</p>
+</div></footer>
+<script>
+{const $=i=>document.getElementById(i),clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+
+/* a phone can't run the app: offer to send the page to the PC instead */
+if(/Android|iPhone|iPad/.test(navigator.userAgent)&&navigator.share)for(const a of document.querySelectorAll('[data-get]')){const s=a.querySelector('span');if(s)s.textContent='Send it to my PC';else a.textContent='Send to PC';a.onclick=e=>{e.preventDefault();navigator.share({title:'Star Armory',url:'https://excluesiive-cell.github.io/Star-Armory/#install'}).catch(()=>{})}}
+
+const fly=document.documentElement.classList.contains('fly');
+/* a clip that plays only while you can see it, with its button */
+const clip=(v,b,src,off,at)=>{const icon=()=>{b.firstChild.firstChild.setAttribute('d',v.paused?'M3 1.5v13l11-6.5z':'M3 2h4v12H3zM9 2h4v12H9z');b.setAttribute('aria-label',v.paused?'Play the clip':'Pause the clip')};let seen=false;
+const go=()=>{if(!v.src)v.src=src();v.play().catch(()=>v.dispatchEvent(new Event('refused')))};v.addEventListener('play',icon);v.addEventListener('pause',icon);icon();
+b.onclick=()=>{off=!v.paused;off?v.pause():go()};new IntersectionObserver(([e])=>{seen=e.isIntersecting;seen&&!off?go():v.pause()},{threshold:at}).observe(v);return{again:()=>{v.src=src();if(seen&&!off)go()}}};
+clip($('walk'),$('hold'),()=>'a/walk.mp4',!fly,.3);
+
+/* the opening: name and text change with the scene */
+if(fly){const film=$('film'),stage=$('stage'),T=[...$('say4').children],dots=[...$('route').children],tall=matchMedia('(max-aspect-ratio:4/5)');let now=0;
+const show=n=>{if(n===now)return;now=n;T.forEach((e,i)=>e.classList.toggle('on',i===n));dots.forEach((e,i)=>e.classList.toggle('on',i<=n));$('word').classList.toggle('out',n>0)};
+film.ontimeupdate=()=>{let n=0;T.forEach((e,i)=>{if(film.currentTime>=+e.dataset.at)n=i});show(n)};
+film.onplaying=()=>stage.classList.add('go');film.addEventListener('refused',()=>stage.classList.add('off'));/* a phone in low power mode: a picture and the play button */
+const c=clip(film,$('hold0'),()=>tall.matches?'a/film-tall.mp4':'a/film.mp4',false,.15);tall.onchange=()=>{stage.classList.remove('go');show(0);c.again()}}
+
+/* the pages of the app */
+{const T=[['Mining','mining','Every ore with its best locations, spawn rates and quality, plus whether your laser can break the rock.'],['Trading','hauling','Where to buy, where to sell and what a run makes, for your ship and your budget.'],['Missions','missions','Contracts by faction, the standing they need and the blueprints they give.'],['Blueprints','browse','Recipes, materials and where each blueprint drops. Tick off the ones you own and queue what you want to craft.'],['Ships','starport','Build a loadout, compare damage, shields and power, and see where to buy each part.'],['Refinery','refinery','Which station gives the best yield for your ore, and a reminder when your order is done.']],box=$('tabs'),img=$('shot');
+T.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.id='tab'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.onclick=()=>pick(i);box.append(b)});const B=[...box.children];
+const pick=i=>{B.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});img.src='a/'+T[i][1]+'.webp';img.alt='The '+T[i][0]+' page of Star Armory';img.parentNode.scrollLeft=0;$('say').textContent=T[i][2];$('panel').setAttribute('aria-labelledby','tab'+i)};
+box.onkeydown=e=>{const i=B.indexOf(document.activeElement),d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d&&i>=0){e.preventDefault();const j=(i+d+B.length)%B.length;pick(j);B[j].focus()}};pick(0)}
+
+$('yt').onclick=()=>{const f=document.createElement('iframe');f.className='yt';f.src='https://www.youtube-nocookie.com/embed/SWyrq7jQQ8M?autoplay=1&rel=0';f.title='How to install Star Armory';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;$('yt').replaceWith(f);f.focus()};
+}
+</script>
+</body>
+</html>
