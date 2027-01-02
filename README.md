@@ -15,7 +15,10 @@ A fan-made companion app for **Star Citizen**: blueprints, missions, mining, hau
 | **Star Mining** | Where every ore spawns and how often, RS signatures, a rock breaker for your laser and modules, and mining missions split into hand, ROC and ship mining, with the best picks and a route from where you are. |
 | **Star Refinery** | Refining yields by station and by ore, plus your refining orders with a reminder when they're done. |
 | **Star Hauling** | Hauling missions with pay, reputation and cargo size, a mission route planner, best-mission picks and commodity trading. |
+| **Salvage** | Who pays the most for what's in your hold, which ship you need, and how to take a wreck apart step by step. |
 | **Star Port** | Ships, components and loadouts, with where to buy each part. |
+| **Items** | What you have stored at each station, worked out from your own game log. |
+| **Split pay** | Who gets how much after a run, plus what you earn and where your money went. |
 | **Star Feed** | A small social space for pilots: news feed, groups for trading, mining, hauling, combat and more, friends, messages and notifications. |
 
 ## Install (Windows 10 / 11)
@@ -40,7 +43,7 @@ You can remove it any time from **Settings → Apps → Installed apps → Star 
 - **Without an account:** requests for updates, prices, game data, server status and any media you open. Like any website, those services see your IP address.
 - **Signed in to Star Feed:** your email, profile, posts and online status, plus a daily copy of your app data so a new PC can load it back. The prices of your own trades are shared without showing your name. Both are on by default: switch the copy off in Edit profile and price sharing off in Star Hauling.
 - **Leaving:** you can delete your account and everything in it yourself, in Edit profile.
-- **In a crew:** your crew sees your name, ship and the place in your Star HUD. They only see your live position and gear if you switch that on.
+- **In a crew:** your crew sees your name, ship and the place you picked. They only see your live position and gear if you switch that on.
 
 **How updates work**
 
